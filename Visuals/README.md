@@ -32,6 +32,20 @@
 |---|---|
 | `templates/visuals.py` | مجلد صور → إزالة خلفية + مقاس موحّد + لوجو اختياري (دفعة واحدة) |
 | `templates/sd_batch.py` | توليد صور دفعة واحدة من قائمة أوصاف عبر ComfyUI API المحلي |
+| `templates/title_card.py` | كارت عنوان عربي على أول صورة (تدرّج + نص بـ libass) |
+
+## كارت العنوان: `title_card.py`
+
+`drawtext` بتاع FFmpeg مش بيشكّل الحروف العربية (الحروف بتطلع منفصلة). الحل: `title_card.py` بيحط تدرّج غامق فوق وتحت الصورة، وبعدها بيحرق النص بـ `ass=` (libass) اللي بيشكّل العربي صح.
+
+```bash
+python Visuals/templates/title_card.py --image work/p1/images/01.png \
+  --title "أصحاب الفيل" --subtitle "People of the Elephant" --out work/p1/images/01.png
+```
+
+- محتاج FFmpeg مبني بـ libass (كل النسخ الجاهزة تقريبًا فيها) وخط عربي مثبّت زي **Noto Sans Arabic**.
+- بيكتب على نفس الصورة، فخد نسخة من الأصل قبل ما تشغله.
+- نفس القاعدة على الترجمة المحروقة في `burn_subs.sh`: libass + خط عربي، مش `drawtext`.
 
 ## التشغيل السريع
 

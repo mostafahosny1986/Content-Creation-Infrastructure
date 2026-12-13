@@ -30,6 +30,8 @@ cp work/p1/script.md work/p1/script.txt
 ```bash
 bash Audio/templates/voice_pipeline.sh --text work/p1/script.txt --out work/p1/voice.mp3 --model voices/ar_JO-kareem-medium.onnx
 python Audio/templates/transcribe.py --audio work/p1/voice.mp3 --outdir work/p1 --language ar
+# أو الأدق: محاذاة السكريبت المكتوب مع توقيتات Whisper
+python Audio/templates/align_srt.py --audio work/p1/voice.mp3 --script work/p1/script.txt --out work/p1/subs.srt
 ```
 
 ## القالب ٣: من أوصاف لصور جاهزة
@@ -45,7 +47,14 @@ python Visuals/templates/visuals.py --in work/p1/raw --out work/p1/images --size
 ## القالب ٤: من صور وصوت لملف نهائي
 
 ```bash
+# كارت عنوان على أول صورة (اختياري، بيحتاج libass + خط عربي)
+python Visuals/templates/title_card.py --image work/p1/images/01.png --title "العنوان" --subtitle "English title" --out work/p1/images/01.png
+```
+
+```bash
 python Video_Automation/templates/make_video.py --images work/p1/images --audio work/p1/voice.mp3 --out work/p1/video_silent.mp4 --size 1080x1920
+# أو الأسرع على المعالج (نفس النتيجة في ثلث الوقت):
+bash Video_Automation/templates/make_video_ffmpeg.sh --images work/p1/images --audio work/p1/voice.mp3 --out work/p1/video_silent.mp4 --size 1080x1920
 bash Video_Automation/templates/burn_subs.sh --video work/p1/video_silent.mp4 --audio work/p1/voice.mp3 --srt work/p1/subs.srt --out work/p1/final.mp4
 ```
 

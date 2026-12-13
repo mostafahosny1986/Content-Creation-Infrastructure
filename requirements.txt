@@ -10,3 +10,10 @@ trafilatura>=1.6         # استخراج نص المقال من أي لينك
 pydub>=0.25              # قص ودمج الصوت
 rembg>=2.0               # إزالة الخلفية (بينزّل موديل أول مرة)
 opencv-python>=4.8       # معالجة صور وفيديو متقدمة
+
+# ملاحظات توافق ظهرت في التشغيل الحقيقي:
+# - MoviePy 1.x بينادي PIL.Image.ANTIALIAS اللي اتشال من Pillow 10، و make_video.py فيه شيم
+#   بيحوّله لـ LANCZOS تلقائيًا. لو نسخت السكربت بره المستودع هتحتاج الشيم.
+# - بديل أسرع للمونتاج على المعالج: Video_Automation/templates/make_video_ffmpeg.sh
+#   (نفس الزووم بـ zoompan، ثلث الوقت تقريبًا، ومش محتاج MoviePy أصلًا).
+# - تتر أدق إملائيًا: Audio/templates/align_srt.py (محاذاة السكريبت مع توقيتات Whisper).

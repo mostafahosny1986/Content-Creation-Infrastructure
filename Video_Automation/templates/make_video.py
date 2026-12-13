@@ -11,6 +11,14 @@ import argparse
 import os
 import sys
 
+# توافق: MoviePy 1.x بينادي Image.ANTIALIAS اللي اتشال من Pillow 10
+try:
+    from PIL import Image as _PILImage
+    if not hasattr(_PILImage, "ANTIALIAS"):
+        _PILImage.ANTIALIAS = _PILImage.LANCZOS
+except ImportError:
+    pass
+
 try:
     from moviepy.editor import AudioFileClip, ImageClip, concatenate_videoclips
 except ImportError:
