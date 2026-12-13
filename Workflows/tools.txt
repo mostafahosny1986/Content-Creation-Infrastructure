@@ -1,0 +1,41 @@
+# قائمة المستودعات اللي بيقرأها tools_audit.py (مستودع واحد في كل سطر)
+# المصدر: نفس اللينكات الرسمية المكتوبة في جداول المجلدات
+
+# Scripts
+ollama/ollama
+ggml-org/llama.cpp
+searxng/searxng
+yt-dlp/yt-dlp
+adbar/trafilatura
+codelucas/newspaper
+
+# Audio
+SYSTRAN/faster-whisper
+openai/whisper
+ggml-org/whisper.cpp
+m-bain/whisperX
+OHF-Voice/piper1-gpl
+hexgrad/kokoro
+coqui-ai/TTS
+espeak-ng/espeak-ng
+facebookresearch/demucs
+Rikorose/DeepFilterNet
+snakers4/silero-vad
+jiaaro/pydub
+
+# Visuals
+Comfy-Org/ComfyUI
+AUTOMATIC1111/stable-diffusion-webui
+huggingface/diffusers
+danielgatis/rembg
+xinntao/Real-ESRGAN
+facebookresearch/segment-anything
+python-pillow/Pillow
+opencv/opencv
+
+# Video_Automation
+Zulko/moviepy
+WyattBlue/auto-editor
+readbeyond/aeneas
+AcademySoftwareFoundation/OpenTimelineIO
+3b1b/manim

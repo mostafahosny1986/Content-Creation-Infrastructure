@@ -1,0 +1,43 @@
+# ===== أسرار ومفاتيح: ممنوع ترفع أبدًا =====
+.env
+.env.*
+*.key
+*.pem
+secrets/
+tokens.txt
+credentials.json
+
+# ===== مخرجات الشغل: بتتولد محليًا =====
+work/
+output/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+*.srt
+*.ass
+*.vtt
+
+# ===== موديلات الذكاء الاصطناعي: كبيرة جدًا =====
+models/
+*.gguf
+*.safetensors
+*.ckpt
+*.onnx
+*.pt
+*.bin
+
+# ===== بايثون =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# ===== نظام التشغيل والمحرر =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
